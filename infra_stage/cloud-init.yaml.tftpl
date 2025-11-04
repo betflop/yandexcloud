@@ -1,0 +1,27 @@
+#cloud-config
+datasource:
+  Ec2:
+    strict_id: false
+ssh_pwauth: no
+ssh_authorized_keys:
+  - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDV43sD/ZXc9iM5C891LkNvZwjVoMbNXWk1oSI33UewtZLQVrKVBkrxZ4TDgK3la8Sw02zAkkpfgbfJuyt7KYJ0vxcgaQPObUb/99ksSsamnprLbXkAn0TUwGmT9fNbwftKKdknAWgyUW8UJwi8UO2fMChwEUiE6yrF/j8bTHSa6HUGaksWRlkd0L81iNPgKMZtssDRmg7doxvSgXoMPFG4a7HLwQ7NAk1hMkmJ5STRB2B6AsANXXnWNUE/FTtmy5K38JZwiY9O3zgITg8albS4PIFXTY/gP/iEZZjZA9bbrm6scuUu5j2Z0gV8F6PGhCYMytj0K/+oJhKrqmvKXZ0kxWhAnyuLqceecbAco2nlCA6tA0luKc8DnFVP+ebbhiHHbYI9M7hxlPxxXAxg7px1tYkO+rxdJ4M4FcguqGOhdLaJdp141J21Rw6ZEJzrwUgxAg2AKZjCZuQ8V0snoqF9PlqydR0FhTb4YSDB7rwXbTC7jqEzVP3t7u/XU74iTT8t/JLMdN8lMGKr7pASp51KbxYdZezXDd7gfelzvcw5kK+e+bMqokKEo2kIfDnUBXmL3/301KehlrM49CwWJjUO6G2GZbgGwgKaeyiGxseXugi18rayIy9GqgBJ99Pu2ctMdGz105/oaaKyqrSm2pt2HIQE95uVxIb3sXUL2jxiJQ== pawwlyk52@gmail.com
+package_update: false
+package_upgrade: false
+packages:
+  - nginx
+runcmd: 
+  - |
+    sudo tee -a /var/www/html/index.nginx-debian.html > /dev/null <<'EOF'
+    <!doctype html>
+    <html>
+    <head>
+        <meta charset="utf-8">
+        <title>Terraform provisioned</title>
+    </head>
+    <body>
+        <h1>Endpoints</h1>    
+        <p>We have just provisioned YDB. You can connect to it via: <br><b>${ydb_connect_string}</b></p>
+        <p>We have just provisioned Yandex Object Storage. You can find it here: <br><b>${bucket_domain_name}</b></p>        
+    </body>
+    </html>
+    EOF
